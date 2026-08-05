@@ -1,14 +1,4 @@
 <?php
-//includes/cek_session.php
-session_start();
-
-if(!isset($_SESSION['login']) || $_SESSION['login'] !== true) {
-    header('location: login.php');
-    exit;
-}
-?>
-
-<?php
 //dashboard.php
 include 'includes/cek_session.php';
 ?>
@@ -19,7 +9,7 @@ include 'includes/cek_session.php';
 </head>
 <body>
     <h1>selamat datang, <?php echo $_SESSION['nama_lengkap']; ?></h1>
-    <p>anda login sebagai: <?php echo $SESSION['role']; ?></p>
+    <p>anda login sebagai: <?php echo $_SESSION['role']; ?></p>
     <a href="logout.php">logout</a>
 </body>
 </html>

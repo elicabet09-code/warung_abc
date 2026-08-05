@@ -2,7 +2,7 @@
 //proses_login.php
 session_start();
 include 'config/koneksi.php';
-$username =mysqli_real_escape_string($koneksi, $_POST['uusername']);
+$username =mysqli_real_escape_string($koneksi, $_POST['username']);
 $password =$_POST['password'];
 
 $sql ="SELECT * FROM tbl_user WHERE username ='$username'";
@@ -13,7 +13,7 @@ if (mysqli_num_rows($hasil) == 1){
 
     if (password_verify($password, $data['password'])) {
         // password cocok, buat session
-        $_SESSION['login'] =truel;
+        $_SESSION['login'] =true;
         $_SESSION['id_user'] =$data['id_user'];
         $_SESSION['nama_lengkap'] =$data['nama_lengkap'];
         $_SESSION['role'] =$data['role'];

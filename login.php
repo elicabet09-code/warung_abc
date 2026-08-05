@@ -10,7 +10,7 @@
     <?php
     session_start();
     if (isset($_SESSION['pesan_error'])) {
-        echo '<p>' . $SESSION['pesan_error'] . '</p>';
+        echo '<p>' . $_SESSION['pesan_error'] . '</p>';
     }
     ?>
 
