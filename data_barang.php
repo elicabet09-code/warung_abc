@@ -20,7 +20,7 @@ $hasil =mysqli_query($koneksi, $sql);
         <tr>
             <td><?php echo $row['kode barang']; ?></td>
             <td><?php echo $row['nama barang']; ?></td>
-            <td><?php echo number_format($row['harga satuan'], 0, ',','.)'; ?></td>
+            <td><?php echo number_format($row['harga satuan'], 0, ',', '.'); ?></td>
             <td><?php echo $row['stok']; ?></td>
             <td><?php echo $row['tanggal kadaluarsa']; ?></td>
             <td>
@@ -32,4 +32,4 @@ $hasil =mysqli_query($koneksi, $sql);
         <?php } ?>
     </table>
 </body>
-</html>               }    
+</html>   
