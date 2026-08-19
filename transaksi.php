@@ -63,11 +63,23 @@ foreach ($_SESSION['keranjang'] as $item) {
     <td colspan="2"><?php echo number_format($total, 0, ',', '.'); ?></td>
 </tr>
 </table>
+$sql_pelanggan = "SELECT * FROM tbl_pelanggan ORDER BY nama_pelanggan ASC";
+$hasil_pelanggan = mysqli_query($koneksi, $sql_pelanggan);
+?>
 
+     ...
+     <form action="proses_simpan_transaksi.php" method="POST">
+        pelanggan:
+        <select name="id_pelanggan">
+             <option valuie="">--pelanggan umum--</option>
+             <?php while ($p = mysqli_fetch_assoc($hasil_pelanggan)) { ?>
+             <option value="<?php echo $p['id_pelanggan']; ?>">
+                 <?php } ?>
+         </select>
+         <input type="submit" value="simpan transaksi">
 <form action="proses_simpan_transaksi.php" method="POST">
     <input type="submit" value="Simpan Transaksi">
 </form>
-
 <p><a href="dashboard.php">Kembali ke Dashboard</a></p>
 </body>
 </html>
